@@ -1,0 +1,488 @@
+:root{
+  --bg1:#0b0b12;
+  --bg2:#121226;
+  --card: rgba(255,255,255,.06);
+  --stroke: rgba(255,255,255,.10);
+  --text: rgba(255,255,255,.92);
+  --muted: rgba(255,255,255,.65);
+  --muted2: rgba(255,255,255,.45);
+  --shadow: 0 20px 60px rgba(0,0,0,.45);
+  --radius: 18px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  color: var(--text);
+  background: radial-gradient(1200px 800px at 20% 10%, rgba(173,78,255,.18), transparent 60%),
+              radial-gradient(900px 700px at 80% 0%, rgba(0,255,209,.12), transparent 55%),
+              linear-gradient(180deg, var(--bg1), var(--bg2));
+  overflow-x:hidden;
+}
+
+.bg{
+  position:fixed; inset:-40px;
+  background:
+    radial-gradient(1000px 700px at 10% 20%, rgba(255,0,170,.10), transparent 55%),
+    radial-gradient(1100px 800px at 90% 80%, rgba(0,170,255,.10), transparent 55%);
+  filter: blur(10px);
+  opacity:.9;
+  pointer-events:none;
+}
+
+.container{
+  width:min(980px, 92vw);
+  margin: 48px auto;
+  position:relative;
+  z-index:2;
+}
+
+.container.wide{ width:min(1280px, 94vw); }
+
+.hero{
+  margin-bottom: 18px;
+}
+.badge{
+  display:inline-flex;
+  padding: 6px 10px;
+  border:1px solid var(--stroke);
+  border-radius:999px;
+  background: rgba(255,255,255,.06);
+  color: var(--muted);
+  font-size:12px;
+  letter-spacing:.3px;
+}
+h1{
+  margin: 12px 0 8px;
+  font-size: 44px;
+  line-height:1.05;
+}
+.hero p{
+  margin:0;
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 60ch;
+}
+
+.card{
+  background: var(--card);
+  border:1px solid var(--stroke);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  backdrop-filter: blur(10px);
+}
+
+.label{
+  display:block;
+  font-size: 13px;
+  color: var(--muted);
+  margin: 6px 0 8px;
+}
+
+.input{
+  width:100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border:1px solid rgba(255,255,255,.14);
+  background: rgba(0,0,0,.18);
+  color: var(--text);
+  outline:none;
+  font-size: 15px;
+}
+.input:focus{
+  border-color: rgba(255,255,255,.28);
+  background: rgba(0,0,0,.22);
+}
+
+.input.code{
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.grid2{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:10px;
+  margin-top: 12px;
+}
+
+.btn{
+  cursor:pointer;
+  border:1px solid rgba(255,255,255,.16);
+  background: rgba(255,255,255,.06);
+  color: var(--text);
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-weight: 650;
+  letter-spacing:.2px;
+  transition: transform .06s ease, background .15s ease, border-color .15s ease;
+}
+.btn:hover{
+  background: rgba(255,255,255,.10);
+  border-color: rgba(255,255,255,.22);
+}
+.btn:active{ transform: translateY(1px); }
+
+.btn.primary{
+  background: linear-gradient(135deg, rgba(173,78,255,.85), rgba(0,255,209,.70));
+  border-color: rgba(255,255,255,.22);
+  color: #0b0b12;
+}
+.btn.primary:hover{
+  filter: brightness(1.05);
+}
+.btn.danger{
+  background: rgba(255,80,120,.18);
+  border-color: rgba(255,80,120,.35);
+}
+.btn.ghost{
+  background: transparent;
+}
+.btn.small{
+  padding: 8px 10px;
+  border-radius: 12px;
+  font-weight: 650;
+  font-size: 13px;
+}
+.w100{ width:100%; }
+
+.joinArea{
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(255,255,255,.14);
+}
+
+.hidden{ display:none !important; }
+
+.hint{
+  margin-top: 10px;
+  color: var(--muted2);
+  font-size: 12px;
+}
+
+.footer{
+  margin-top: 18px;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  justify-content:center;
+  color: var(--muted2);
+  font-size: 12px;
+}
+.dot{ opacity:.6; }
+
+.toast{
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  padding: 12px 14px;
+  background: rgba(0,0,0,.45);
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 14px;
+  color: var(--text);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+  opacity:0;
+  transition: opacity .2s ease, transform .2s ease;
+  z-index:10;
+}
+.toast.show{ opacity:1; transform: translateX(-50%) translateY(-3px); }
+
+/* Room page */
+.topbar{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom: 14px;
+}
+.topbar h2{
+  margin: 10px 0 6px;
+  font-size: 28px;
+}
+.sub{ color: var(--muted); font-size: 13px; }
+.topActions{ display:flex; gap:10px; }
+
+.grid3{
+  display:grid;
+  grid-template-columns: 1.15fr 1.25fr 1fr;
+  gap:14px;
+}
+
+@media (max-width: 1080px){
+  .grid3{ grid-template-columns: 1fr; }
+  .topbar{ align-items:flex-start; flex-direction:column; }
+  .topActions{ width:100%; }
+  .topActions .btn{ flex:1; }
+}
+
+.row{ display:flex; align-items:center; gap:10px; }
+.between{ justify-content:space-between; }
+
+.role{
+  display:inline-flex;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(0,0,0,.16);
+  color: var(--muted);
+  font-size: 12px;
+}
+.role.leader{
+  background: rgba(173,78,255,.20);
+  border-color: rgba(173,78,255,.40);
+  color: rgba(255,255,255,.9);
+}
+
+.results, .queue, .log{
+  margin-top: 12px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.item, .qitem{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(0,0,0,.14);
+}
+.thumb{
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid rgba(255,255,255,.12);
+}
+.meta{ flex:1; min-width:0; }
+.title{
+  font-weight: 750;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow:hidden;
+  text-overflow: ellipsis;
+}
+.sub{
+  margin-top: 4px;
+  color: var(--muted2);
+  font-size: 12px;
+  display:flex;
+  gap:8px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.empty{
+  color: var(--muted2);
+  font-size: 13px;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1px dashed rgba(255,255,255,.14);
+  background: rgba(0,0,0,.10);
+}
+
+.qnum{
+  width: 30px;
+  height: 30px;
+  border-radius: 12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.12);
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.qactions{
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+.qactions.muted{
+  color: var(--muted2);
+  font-size: 12px;
+}
+
+.leaderControls{
+  display:flex;
+  gap:10px;
+}
+.logItem{
+  display:flex;
+  gap:10px;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.12);
+}
+.time{
+  color: var(--muted2);
+  font-size: 12px;
+  width: 48px;
+  flex:0 0 auto;
+}
+.txt{
+  color: rgba(255,255,255,.86);
+  font-size: 13px;
+  line-height:1.35;
+}
+
+.playerWrap{
+  margin-top: 12px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(0,0,0,.18);
+}
+
+#player{
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+/* =========================================
+   RESPONSIVE "PERFEITO" (cola no FINAL)
+   ========================================= */
+
+/* melhora toque e evita zoom em iOS */
+input, button { font: inherit; }
+input.input { font-size: 16px; } /* evita zoom no iPhone */
+.btn { min-height: 44px; }       /* área mínima de toque */
+.btn.small { min-height: 36px; }
+
+/* melhor comportamento de textos longos */
+.title, .sub, .txt, .meta { min-width: 0; }
+.title { line-height: 1.2; }
+.sub { line-height: 1.25; }
+
+/* imagens sempre responsivas */
+img { max-width: 100%; height: auto; }
+
+/* deixa o topo mais "grudento" no mobile (melhora UX) */
+@media (max-width: 1080px){
+  .topbar{
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    backdrop-filter: blur(12px);
+    background: rgba(11,11,18,.55);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 16px;
+    padding: 12px;
+  }
+}
+
+/* tablet / mobile grande */
+@media (max-width: 840px){
+  .container{ margin: 24px auto; }
+  h1{ font-size: 34px; }
+  .card{ padding: 14px; }
+
+  /* botões da home ficam 1 coluna */
+  .grid2{ grid-template-columns: 1fr; }
+
+  /* header ações ocupa largura toda sem quebrar */
+  .topActions{
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .topActions .btn{ width: 100%; }
+
+  /* controles do líder: quebra linha e fica utilizável */
+  .leaderControls{
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .leaderControls .btn{
+    flex: 1 1 140px;
+  }
+
+  /* player um pouco mais “cinema” sem esmagar */
+  #player{ aspect-ratio: 16/10; }
+
+  /* items (resultados / fila) mais “card-like” */
+  .item, .qitem{
+    padding: 12px;
+    align-items: flex-start;
+  }
+  .thumb{
+    width: 56px;
+    height: 56px;
+  }
+}
+
+/* mobile */
+@media (max-width: 560px){
+  .container{ width: min(980px, 94vw); }
+  .container.wide{ width: min(1280px, 96vw); }
+
+  h1{ font-size: 30px; }
+  .hero p{ font-size: 15px; }
+  .badge{ font-size: 11px; }
+
+  /* resultados: vira coluna, botão vai pra baixo e 100% */
+  .item{
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    grid-template-areas:
+      "thumb meta"
+      "btn   btn";
+    gap: 10px 12px;
+  }
+  .item .thumb{ grid-area: thumb; width: 64px; height: 64px; }
+  .item .meta{ grid-area: meta; }
+  .item .btn{ grid-area: btn; width: 100%; }
+
+  /* fila: layout em grid com ações embaixo */
+  .qitem{
+    display: grid;
+    grid-template-columns: 34px 64px 1fr;
+    grid-template-areas:
+      "num thumb meta"
+      "actions actions actions";
+    gap: 10px 12px;
+    align-items: start;
+  }
+  .qnum{ grid-area: num; }
+  .qitem .thumb{ grid-area: thumb; width: 64px; height: 64px; }
+  .qitem .meta{ grid-area: meta; }
+  .qactions{
+    grid-area: actions;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr;
+    gap: 10px;
+  }
+  .qactions .btn{ width: 100%; }
+
+  /* log: melhora leitura */
+  .logItem{
+    gap: 8px;
+    padding: 12px;
+  }
+  .time{ width: 52px; }
+  .txt{ font-size: 13px; }
+
+  /* player mais alto pra ficar confortável */
+  #player{ aspect-ratio: 16/11; }
+}
+
+/* mobile pequeno */
+@media (max-width: 380px){
+  h1{ font-size: 26px; }
+  .topActions{ grid-template-columns: 1fr; }
+  .qactions{ grid-template-columns: 1fr; }
+  .leaderControls .btn{ flex: 1 1 100%; }
+}

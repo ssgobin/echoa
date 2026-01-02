@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sala • Echoa</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="bg"></div>
+
+  <main class="container wide">
+    <header class="topbar">
+      <div>
+        <div class="badge">Sala</div>
+        <h2 class="roomTitle">—</h2>
+        <div class="sub">Pessoas: <span id="membersCount">0</span></div>
+      </div>
+
+      <div class="topActions">
+        <button id="copyCodeBtn" class="btn">Copiar código</button>
+        <a href="/" class="btn ghost">Sair</a>
+      </div>
+    </header>
+
+    <section class="grid3">
+      <div class="card">
+        <div class="row between">
+          <h3>Pesquisar e adicionar</h3>
+          <span id="roleBadge" class="role">Visitante</span>
+        </div>
+
+        <input id="searchInput" class="input" placeholder="Digite o nome da música..." autocomplete="off" />
+        <div class="hint">As sugestões aparecem conforme você digita.</div>
+
+        <div id="results" class="results"></div>
+      </div>
+
+      <div class="card">
+        <div class="row between">
+          <h3>Fila</h3>
+          <div class="leaderControls" id="leaderControls">
+            <button id="skipBtn" class="btn danger">Pular</button>
+            <button id="pauseBtn" class="btn">Pausar</button>
+            <button id="resumeBtn" class="btn primary">Retomar</button>
+          </div>
+        </div>
+        <div class="playerWrap">
+          <div id="player"></div>
+        </div>
+
+        <div id="queue" class="queue"></div>
+        <div class="hint">A fila atualiza pra todo mundo em tempo real.</div>
+
+      </div>
+
+      <div class="card">
+        <h3>Registro de eventos</h3>
+        <div id="log" class="log"></div>
+        <div class="hint">Mostra tudo que tá rolando na sala.</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+
+</html>
