@@ -5,6 +5,9 @@
   let ytReady = false;
   let currentVideoId = null;
   let creatingPlayerPromise = null;
+  let suppressLeaderStateSync = false; // evita loop quando aplicar sync recebido
+  let lastLeaderStateSent = null;      // evita spam de eventos repetidos
+
 
   function loadYouTubeAPI() {
     return new Promise((resolve, reject) => {
@@ -74,6 +77,26 @@
               resolve();
             },
             onError: (e) => reject(new Error("YT Player error: " + (e?.data ?? ""))),
+
+            onStateChange: () => {
+              // Só o líder sincroniza
+              if (!leaderKey) return;
+              if (suppressLeaderStateSync) return;
+              if (!ytPlayer) return;
+
+              const st = ytPlayer.getPlayerState?.();
+
+              // 1 = PLAYING, 2 = PAUSED
+              if (st === 1 || st === 2) {
+                const isPlaying = (st === 1);
+
+                // evita mandar o mesmo estado várias vezes
+                if (lastLeaderStateSent === isPlaying) return;
+                lastLeaderStateSent = isPlaying;
+
+                sendLeaderSync(isPlaying);
+              }
+            },
           },
         });
       });
@@ -410,6 +433,12 @@
     if (!playback?.videoId) return;
 
     await ensurePlayer();
+    // Evita loop: o líder também recebe o sync que ele mesmo enviou
+    if (leaderKey) {
+      suppressLeaderStateSync = true;
+      setTimeout(() => (suppressLeaderStateSync = false), 600);
+    }
+
 
     // troca vídeo e já entra no segundo certo
     if (currentVideoId !== playback.videoId) {
